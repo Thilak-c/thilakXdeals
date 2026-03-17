@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Game ID Manager
 
-## Getting Started
+A Next.js application for managing game ID sales and purchases with Convex backend.
 
-First, run the development server:
+## Features
 
+- Add new game IDs with seller information
+- Track account credentials (Gmail, passwords, backup accounts)
+- Manage pricing (buying price, expected selling price, actual sell price)
+- Mark game IDs as sold with buyer information
+- Track payment details (online/cash, handler: Thilak/Shubam)
+- Filter by status (Available, Sold, Reserved)
+- View detailed information for each game ID
+
+## Setup
+
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Set up Convex:
+```bash
+npx convex dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This will:
+- Create a new Convex project (or link to existing)
+- Generate your `.env.local` file with Convex URLs
+- Start the Convex development server
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-## Learn More
+4. Open [http://localhost:3000](http://localhost:3000)
 
-To learn more about Next.js, take a look at the following resources:
+## Usage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Adding a Game ID
+1. Fill in the form on the left side with:
+   - UID (required)
+   - Profile image URL (optional)
+   - Seller details (name, number, reason)
+   - Account credentials (Gmail, password, backup)
+   - Pricing information
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Click "Add Game ID"
 
-## Deploy on Vercel
+### Selling a Game ID
+1. Find the game ID in the list
+2. Click "Sell" button
+3. Fill in buyer information:
+   - Buyer name, number, Instagram ID
+   - Reason for buying
+   - Real sell price
+   - Payment method (Online/Cash)
+   - Payment handler (Thilak/Shubam)
+   - Payment number and notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. Click "Mark as Sold"
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Filtering
+Use the filter buttons to view:
+- All game IDs
+- Available only
+- Sold only
+
+## Tech Stack
+
+- Next.js 15 (App Router)
+- TypeScript
+- Tailwind CSS
+- Convex (Backend & Database)
